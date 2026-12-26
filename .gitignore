@@ -1,0 +1,11 @@
+/mlp
+/mlp-gem5
+/results/
+/evidence/
+/m5out/
+/analysis/*
+!/analysis/results.csv
+*.zip
+__pycache__/
+*.pyc
+!/analysis/reproduced.csv
