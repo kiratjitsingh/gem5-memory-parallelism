@@ -27,6 +27,9 @@ starting node.
 
 ## Results
 
+The following table uses the O3CPU model with a 1 MiB working set,
+64 ROB entries and a 256 KiB L2 cache.
+
 | Configuration | Cycles per load |
 |---|---:|
 | 1 chain, 8 MSHRs | 171.91 |
@@ -45,12 +48,17 @@ starting node.
 Full configurations are listed in experiments.csv, with measurements
 in analysis/results.csv.
 
+All 19 experiments were repeated from a fresh project copy.
+The reproduced measurements are available in analysis/reproduced.csv.
+Small numerical differences did not change the overall conclusions.
+
 Average outstanding demand misses are estimated by dividing total
 demand MSHR miss latency by the measured simulation time in ticks.
 
 ## Running the experiments
 
-Requirements: Linux, GCC, Make, Python 3 and an x86-capable gem5 build.
+Requirements: Linux, GCC, Make, Python 3, SCons and an x86-capable
+gem5 build. The commands below assume gem5 is installed in ~/gem5.
 
     make test
     (cd ~/gem5/util/m5 && scons build/x86/out/m5)
@@ -68,4 +76,3 @@ measurements of physical processors or general application speedups.
 Memory initialization occurs before statistics collection, but caches
 are not explicitly flushed. Outstanding miss counts are estimates,
 not direct per-cycle occupancy measurements.
-...
