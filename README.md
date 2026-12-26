@@ -71,8 +71,7 @@ overwriting previous results.
 
 ## Limitations
 
-Results are based on synthetic pointer-chasing workloads, not
-measurements of physical processors or general application speedups.
-Memory initialization occurs before statistics collection, but caches
-are not explicitly flushed. Outstanding miss counts are estimates,
-not direct per-cycle occupancy measurements.
+Performance measurements use synthetic pointer-chasing workloads.
+Memory initialization precedes statistics collection, with cache state
+retained. Average outstanding demand misses are estimated from
+cumulative demand-miss latency and simulation time.
